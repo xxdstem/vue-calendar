@@ -102,31 +102,46 @@ export default {
 
 <style scoped>
     .calendar{
-        width: 360px;
-        height: 400px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        position: absolute;
+        border: 1px solid #c0c0c0;
+        border-radius: 8px;
+        padding: 4px;
     }
     .calendar-header{
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-                padding: 8px;
-            }
+        align-items: center;
+        padding: 4px 8px;
+        margin-bottom: 12px;
+    }
     .calendar-grid, .week-header{
         text-align: center;
         display: grid;
         padding: 0px 4px;
-                grid-template-columns: repeat(7, 1fr);;
+        font-size: 15px;
+        grid-template-columns: repeat(7, 1fr);;
     }
     .week-header{
-                font-size: 80%;
-        }
-    .calendar-grid{
-        padding: 8px 4px;
+        color: #777;
+        font-size: 70%;
+        margin-bottom: 12px;
     }
     .calendar-grid>.week-day.selected{
-        background-color: red;
+        border-color: #2cf;
     }
     .week-day{
-                cursor: pointer;
+        border: 1px solid transparent;
+        padding: 7px 9px;
+        cursor: pointer;
+    }
+    .changemonth-btn{
+        padding: 4px 8px;
+        border: 0;
+        font-size: 18px;
+        font-weight: 700;
+        background: none;
+        cursor: pointer;
     }
 </style>
