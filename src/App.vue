@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <Calendar :date="new Date()"/>
+    <Calendar initial-date="2025-08-15"/>
   </div>
 </template>
 
