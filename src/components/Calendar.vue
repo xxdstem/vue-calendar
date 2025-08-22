@@ -1,11 +1,11 @@
 <template>
   <div class="calendar" v-if="calendar.length > 0">
     <div class="calendar-header">
-        <button><</button>
+        <button class="changemonth-btn" @click="changeMonth(date.getMonth() - 1)"><</button>
         <span>
             {{ date.toLocaleDateString(locale, { month: 'short', year: 'numeric' }) }}
         </span>
-        <button>></button>
+        <button class="changemonth-btn" @click="changeMonth(date.getMonth() + 1)">></button>
     </div>
     <div class="week-header">
         <span v-for="day in header">
@@ -16,7 +16,7 @@
         <div v-for="day in calendar"
             @click="selectDate(day)"
             class="week-day" 
-            :class="{'selected': isSameDay(day, date)}"
+            :class="{'selected': isSameDay(day, selectedDate)}"
         >
             {{ day.getDate() }}
         </div>
@@ -39,11 +39,22 @@ export default {
         header: [],
         calendar: [],
         date: new Date(),
+        selectedDate: null
     };
+  },
+  watch:{
+    date(){
+        this.initialCalendar() 
+    }
   },
   methods: {
     selectDate(date){
         console.log(date);
+        this.selectedDate = date;
+    },
+    changeMonth(month){
+        let year = this.date.getFullYear();
+        this.date = new Date(year, month, 1);
     },
     daysInMonth(){
         let year = this.date.getFullYear();
@@ -70,17 +81,21 @@ export default {
         return d1.getFullYear() === d2.getFullYear() &&
             d1.getDate() === d2.getDate() &&
             d1.getMonth() === d2.getMonth();
-    }
+    },
+    initialCalendar(){
+        const daysInMonth = this.daysInMonth();
+        const [header, calendar] = this.generateCalendar(daysInMonth);
+
+        this.header = header;
+        this.calendar = calendar;
+    },
   },
   created() {
     if(this.initialDate !== undefined){   
         this.date = new Date(this.initialDate);
     }
-    const daysInMonth = this.daysInMonth();
-    const [header, calendar] = this.generateCalendar(daysInMonth);
-
-    this.header = header;
-    this.calendar = calendar;
+    this.initialCalendar();
+    this.selectedDate = this.date;
   }
 };
 </script>
@@ -94,17 +109,17 @@ export default {
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        padding: 8px;
-    }
+                padding: 8px;
+            }
     .calendar-grid, .week-header{
         text-align: center;
         display: grid;
         padding: 0px 4px;
-        grid-template-columns: repeat(7, 1fr);;
+                grid-template-columns: repeat(7, 1fr);;
     }
     .week-header{
-        font-size: 80%;
-    }
+                font-size: 80%;
+        }
     .calendar-grid{
         padding: 8px 4px;
     }
@@ -112,6 +127,6 @@ export default {
         background-color: red;
     }
     .week-day{
-        cursor: pointer;
+                cursor: pointer;
     }
 </style>
